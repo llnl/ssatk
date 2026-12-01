@@ -40,6 +40,51 @@ def test_two_child_separation_matches_rigid_motion_and_impulse():
                                craft.mass*craft.v, atol=1e-9, rtol=0)
 
 
+def test_roundoff_below_surface_does_not_suppress_initial_liftoff():
+    """R1: a -1 nm height residual with upward velocity is not ground contact."""
+    radius = 7e6
+    craft = Spacecraft(
+        r=[radius - 1e-9, 0., 0.],
+        v=[0.1, 0., 0.],
+        body=body(),
+    )
+    result = propagate_launch(
+        craft,
+        [0., 1.],
+        [LaunchPhase("ascent")],
+        initial_phase="ascent",
+        ground_condition=lambda t, y: float(y[0] - radius),
+        mu=0.,
+    )
+
+    assert result.termination == "__duration"
+    assert all(event["event"] != "__ground" for event in result.events)
+    assert result.state.r[0] == pytest.approx(radius - 1e-9 + 0.1, abs=1e-8)
+
+
+def test_zero_speed_surface_root_detects_inward_acceleration():
+    """R1: initial zero radial speed plus 1 m/s2 inward acceleration contacts ground."""
+    radius = 7e6
+    craft = Spacecraft(
+        r=[radius, 0., 0.],
+        v=[0., 0., 0.],
+        body=body(),
+    )
+    inward_acceleration = lambda t, r, v, q, omega: [-1., 0., 0.]
+    result = propagate_launch(
+        craft,
+        [0., 0.1],
+        [LaunchPhase("falling", models=(inward_acceleration,))],
+        initial_phase="falling",
+        ground_condition=lambda t, y: float(y[0] - radius),
+        mu=0.,
+    )
+
+    assert result.termination == "__ground"
+    assert result.events[0]["event"] == "__ground"
+    assert result.events[0]["time_gps_s"] == pytest.approx(0., abs=1e-9)
+
+
 def test_centroid_rate_mapping_matches_linear_momentum():
     """Moving reference-point velocities: 1e-10 m/s and kg m/s."""
     a, b = body(10., center_of_mass=[0., 0., 2.]), body(20., center_of_mass=[0., 0., -1.])

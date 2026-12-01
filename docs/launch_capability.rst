@@ -10,21 +10,22 @@ This statement does not release a new package version or qualify a mission.
 Supported domain
 ----------------
 
-The demonstrated domain is isolated launch subsystems and a specified
-Earth-centred upper-stage burn followed by orbital coast. The examples cover
-rigid six-degree-of-freedom motion, bounded changing-mass assumptions,
-propulsion, weather/aerodynamic loads, synthetic staging and sampled control,
-numerical refinement, constant-mass linear slosh, and the exact-state handoff
-to native SSAPy. The calibration example fits thrust and velocity-sensor bias
-against the rocket equation and a rotating, filtered sensor. Its deliberately
-faulty held-out sensor remains a failed case.
+The demonstrated domain includes isolated launch subsystems, a synthetic
+rotating-pad-to-LEO mission, a synthetic GTO injection, and an exact-state
+upper-stage coast handoff. The examples cover rigid six-degree-of-freedom
+motion, changing mass, propulsion, weather/aerodynamic loads, synthetic staging,
+sampled control, numerical refinement, constant-mass linear slosh, and
+event-driven mission execution. The calibration example fits thrust and
+velocity-sensor bias against the rocket equation and a rotating, filtered
+sensor. Its deliberately faulty held-out sensor remains a failed case.
 
-These examples do **not** demonstrate a complete launch from the pad to LEO,
-final GEO insertion, measured-flight prediction, or flight qualification.
-The LEO mission contract still needs an approved coherent vehicle, measured
-inputs and acceptance budgets. GEO additionally needs transfer, circularization
-and final-orbit evidence. Published vehicle catalogs are not calibrated flight
-datasets. Cislunar and interplanetary missions are outside this statement.
+These examples do **not** establish measured-flight prediction or flight
+qualification. The pad-to-orbit vehicles, engines, atmosphere, guidance and
+acceptance limits are synthetic. The GTO example ends at injection cutoff,
+before transfer apogee or GEO circularization. Mission-specific vehicle data,
+measured inputs and acceptance budgets are still required for a real mission.
+Published vehicle catalogs are not calibrated flight datasets. Cislunar and
+interplanetary missions are outside this statement.
 
 The verification references use packaged Earth orientation, gravity and
 ephemerides. Synthetic inputs, frame conventions, solver settings, state units,
