@@ -449,9 +449,10 @@ def propagate_launch(state, times, phases, *, initial_phase, ground_condition,
                 raise ValueError(f"nonfinite event condition {event.name}")
             return value
 
-        # From rest on the surface, let the solver distinguish liftoff from a fall.
+        # Probe the one-sided direction at a surface root. A tiny negative
+        # geodetic residual can be transform roundoff, not a descending contact.
         ready = [e for e in candidates if abs(evaluate(e, state.t, y)) <= e.tolerance
-                 and (e.name not in ("__ground", "__rail_bottom") or evaluate(e, state.t, y) < 0.
+                 and (e.name not in ("__ground", "__rail_bottom")
                       or evaluate(e, state.t+1e-4, np.r_[y[:3]+y[3:6]*1e-4, y[3:]])
                          < evaluate(e, state.t, y))]
         if not ready:
